@@ -1,0 +1,414 @@
+/* Pick 悬浮窗样式：高特异性 + all:initial 尽量隔离宿主页面样式 */
+#snippetdock-root {
+  all: initial;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 243px !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100vh - 24px) !important;
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: #e2e8f0 !important;
+  background: rgba(15, 23, 42, 0.96) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38), 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  letter-spacing: normal !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+#snippetdock-root *,
+#snippetdock-root *::before,
+#snippetdock-root *::after {
+  box-sizing: border-box !important;
+}
+
+#snippetdock-root.sd-dragging {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 顶部标题栏：按住拖动悬浮窗 */
+#snippetdock-root .sd-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 8px 0 11px !important;
+  background: rgba(30, 41, 59, 0.92) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
+  cursor: grab !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+#snippetdock-root.sd-dragging .sd-header {
+  cursor: grabbing !important;
+}
+
+#snippetdock-root .sd-mark {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  object-fit: contain !important;
+}
+
+#snippetdock-root .sd-title {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #f1f5f9 !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+}
+
+#snippetdock-root .sd-count {
+  font-size: 11px !important;
+  color: #93c5fd !important;
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-radius: 999px !important;
+  padding: 0 6px !important;
+  line-height: 18px !important;
+}
+
+#snippetdock-root .sd-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  margin-left: auto !important;
+}
+
+#snippetdock-root .sd-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+#snippetdock-root .sd-btn:hover {
+  background: rgba(148, 163, 184, 0.2) !important;
+  color: #ffffff !important;
+}
+
+#snippetdock-root .sd-btn svg {
+  display: block !important;
+  pointer-events: none !important;
+}
+
+#snippetdock-root .sd-btn-active {
+  background: rgba(37, 99, 235, 0.3) !important;
+  color: #93c5fd !important;
+}
+
+#snippetdock-root .sd-body {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: min(58vh, 440px) !important;
+  overflow: hidden !important;
+}
+
+#snippetdock-root .sd-list {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 6px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent !important;
+}
+
+#snippetdock-root .sd-list::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+#snippetdock-root .sd-list::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35) !important;
+  border-radius: 3px !important;
+}
+
+#snippetdock-root .sd-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 6px 4px 9px !important;
+  margin: 0 0 5px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  background: rgba(30, 41, 59, 0.68) !important;
+  cursor: default !important;
+  transition: background 0.12s ease, border-color 0.12s ease !important;
+}
+
+#snippetdock-root .sd-item:last-child {
+  margin-bottom: 0 !important;
+}
+
+#snippetdock-root .sd-item:hover {
+  background: rgba(51, 65, 85, 0.85) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+#snippetdock-root .sd-item.sd-dragging-item {
+  border-color: #3b82f6 !important;
+  background: rgba(37, 99, 235, 0.22) !important;
+  opacity: 0.75 !important;
+}
+
+#snippetdock-root .sd-text {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  color: #f8fafc !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  user-select: all !important;
+  -webkit-user-select: all !important;
+  cursor: grab !important;
+}
+
+#snippetdock-root .sd-text:active {
+  cursor: grabbing !important;
+}
+
+#snippetdock-root .sd-text::selection,
+#snippetdock-root .sd-text::-moz-selection {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+#snippetdock-root .sd-eye {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: 22px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: #94a3b8 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+#snippetdock-root .sd-eye:hover {
+  background: rgba(148, 163, 184, 0.2) !important;
+  color: #f8fafc !important;
+}
+
+#snippetdock-root .sd-eye svg {
+  display: block !important;
+  pointer-events: none !important;
+}
+
+#snippetdock-root .sd-empty {
+  padding: 26px 14px !important;
+  text-align: center !important;
+  color: #94a3b8 !important;
+  font-size: 12px !important;
+  line-height: 1.8 !important;
+  cursor: grab !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+#snippetdock-root .sd-hint {
+  padding: 6px 10px !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+  background: rgba(15, 23, 42, 0.7) !important;
+  color: #94a3b8 !important;
+  font-size: 11px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  cursor: grab !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+#snippetdock-root.sd-dragging .sd-hint,
+#snippetdock-root.sd-dragging .sd-empty {
+  cursor: grabbing !important;
+}
+
+#snippetdock-root.sd-collapsed .sd-body,
+#snippetdock-root.sd-hidden .sd-body,
+#snippetdock-root.sd-hidden .sd-header {
+  display: none !important;
+}
+
+#snippetdock-root .sd-restore {
+  display: none !important;
+}
+
+/* 最小化为一个小圆角按钮，方便随时恢复 */
+#snippetdock-root.sd-hidden {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+  -webkit-user-drag: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+#snippetdock-root.sd-hidden .sd-restore {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  color: #93c5fd !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  -webkit-user-drag: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+#snippetdock-root.sd-hidden:hover .sd-restore {
+  color: #ffffff !important;
+}
+
+#snippetdock-root .sd-restore-icon {
+  display: block !important;
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain !important;
+}
+
+/* 图标本身不可选中、不可拖动，避免最小化角标被当图片拖走或复制 */
+#snippetdock-root .sd-mark,
+#snippetdock-root .sd-restore-icon {
+  pointer-events: none !important;
+  -webkit-user-drag: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* 跟随系统浅色主题：保持与深色版同样的层次与对比度 */
+@media (prefers-color-scheme: light) {
+  #snippetdock-root {
+    color: #0f172a !important;
+    background: rgba(248, 250, 252, 0.97) !important;
+    border: 1px solid rgba(100, 116, 139, 0.28) !important;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  #snippetdock-root.sd-dragging {
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.24) !important;
+  }
+
+  #snippetdock-root .sd-header {
+    background: rgba(241, 245, 249, 0.95) !important;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.18) !important;
+  }
+
+  #snippetdock-root .sd-title {
+    color: #0f172a !important;
+  }
+
+  #snippetdock-root .sd-count {
+    color: #1d4ed8 !important;
+    background: rgba(37, 99, 235, 0.12) !important;
+  }
+
+  #snippetdock-root .sd-btn {
+    color: #475569 !important;
+  }
+
+  #snippetdock-root .sd-btn:hover {
+    background: rgba(100, 116, 139, 0.16) !important;
+    color: #0f172a !important;
+  }
+
+  #snippetdock-root .sd-btn-active {
+    background: rgba(37, 99, 235, 0.16) !important;
+    color: #1d4ed8 !important;
+  }
+
+  #snippetdock-root .sd-list {
+    scrollbar-color: rgba(100, 116, 139, 0.35) transparent !important;
+  }
+
+  #snippetdock-root .sd-list::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.35) !important;
+  }
+
+  #snippetdock-root .sd-item {
+    border: 1px solid rgba(100, 116, 139, 0.22) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  #snippetdock-root .sd-item:hover {
+    background: rgba(239, 246, 255, 0.95) !important;
+    border-color: rgba(59, 130, 246, 0.5) !important;
+  }
+
+  #snippetdock-root .sd-item.sd-dragging-item {
+    border-color: #2563eb !important;
+    background: rgba(37, 99, 235, 0.12) !important;
+  }
+
+  #snippetdock-root .sd-text {
+    color: #0f172a !important;
+  }
+
+  #snippetdock-root .sd-eye {
+    color: #64748b !important;
+  }
+
+  #snippetdock-root .sd-eye:hover {
+    background: rgba(100, 116, 139, 0.15) !important;
+    color: #0f172a !important;
+  }
+
+  #snippetdock-root .sd-empty {
+    color: #64748b !important;
+  }
+
+  #snippetdock-root .sd-hint {
+    border-top: 1px solid rgba(100, 116, 139, 0.18) !important;
+    background: rgba(241, 245, 249, 0.9) !important;
+    color: #64748b !important;
+  }
+
+  #snippetdock-root.sd-hidden .sd-restore {
+    color: #1d4ed8 !important;
+  }
+
+  #snippetdock-root.sd-hidden:hover .sd-restore {
+    color: #0f172a !important;
+  }
+
+}

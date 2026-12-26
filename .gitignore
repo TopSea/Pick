@@ -1,0 +1,9 @@
+# WorkBuddy 媒体元数据
+*.miora
+
+# 系统 / 编辑器文件
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

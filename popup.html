@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick · 管理字符串</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon48.png" alt="Pick">
+        <div>
+          <h1>Pick</h1>
+          <p>字符串悬浮贴</p>
+        </div>
+      </div>
+      <label class="switch" title="在所有网页显示悬浮窗">
+        <input type="checkbox" id="toggleVisible">
+        <span class="switch-track"></span>
+        <span class="switch-label">显示</span>
+      </label>
+    </header>
+
+    <section class="editor">
+      <textarea id="input" rows="3" placeholder="输入字符串…&#10;按行输入可一次批量添加多条"></textarea>
+      <div class="editor-bar">
+        <span class="editor-tip" id="editorTip">一行一条，可批量添加</span>
+        <div class="editor-btns">
+          <button type="button" class="btn btn-ghost" id="cancelBtn" hidden>取消</button>
+          <button type="button" class="btn btn-primary" id="saveBtn">添加</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="list-section">
+      <div class="list-head">
+        <span>已保存 <b id="count">0</b> 条</span>
+        <button type="button" class="link-btn" id="resetPosBtn" title="让悬浮窗回到页面中央">回到中央</button>
+      </div>
+      <div class="list" id="list"></div>
+      <div class="diagnose" id="diagnose" hidden>
+        <span id="diagnoseText"></span>
+        <button type="button" class="btn btn-primary btn-sm" id="reloadBtn">刷新当前页</button>
+      </div>
+      <p class="usage">每条单行显示，悬停可看全文；按住文字一次拖进输入框，单击则全选；点右侧眼睛可隐藏该条，在本管理窗可随时恢复。点标题栏 ≡ 再点选输入框可格式化内容；按住标题栏或提示栏移动浮窗，双击标题栏回到中央。</p>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
