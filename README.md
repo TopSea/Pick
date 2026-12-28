@@ -101,4 +101,4 @@ Pick/
 
 ## 版本
 
-当前版本：**1.1.0**，详见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**1.1.1**，详见 [CHANGELOG.md](CHANGELOG.md)。

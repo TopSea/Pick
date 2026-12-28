@@ -128,14 +128,14 @@
     setPos(pos.x, pos.y);
   }
 
-  // 若页面样式加载延迟导致初始尺寸异常，兜底把浮窗拉回可见区域
+  // 若页面样式加载延迟导致初始尺寸异常，兜底把浮窗夹回可见区域（不跳到中央）
   function ensureVisible() {
     if (!root) return;
     const rect = root.getBoundingClientRect();
     const visibleW = Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0);
     const visibleH = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
     if (visibleW < 40 || visibleH < 40) {
-      const pos = defaultPosition();
+      const pos = clampPosition(rect.left, rect.top);
       setPos(pos.x, pos.y);
     }
   }
@@ -421,15 +421,19 @@
   function setPickMode(on) {
     pickMode = on;
     document.documentElement.classList.toggle('sd-pick-mode', on);
-    if (formatBtn) formatBtn.classList.toggle('sd-btn-active', on);
+    if (formatBtn) {
+      formatBtn.classList.toggle('sd-btn-active', on);
+      formatBtn.title = on
+        ? '拾取模式已开启：点击输入框格式化（再点此按钮或按 Esc 取消）'
+        : '格式化输入框：去空行、去首尾空格、合并连续空格';
+    }
     if (hoveredTarget) {
       hoveredTarget.classList.remove('sd-pick-hover');
       hoveredTarget = null;
     }
     if (on) {
-      if (state.collapsed) patchState({ collapsed: false });
       ensurePickerStyle();
-      showHint('点击要格式化的输入框 · Esc 取消');
+      if (!state.collapsed) showHint('点击要格式化的输入框 · Esc 取消');
       document.addEventListener('click', onPickClick, true);
       document.addEventListener('mouseover', onPickHover, true);
       document.addEventListener('keydown', onPickKey, true);
@@ -495,7 +499,11 @@
     bindDrag(root.querySelector('.sd-empty'));
     bindDrag(root.querySelector('.sd-hint'));
     bindDrag(root.querySelector('.sd-restore'), () => patchState({ visible: true }));
+    // 先隐藏，挂载后同步定位到最终坐标再显示，避免出现在 (0,0) 或中央闪一下
+    root.style.setProperty('visibility', 'hidden', 'important');
     document.body.appendChild(root);
+    applyPosition();
+    root.style.removeProperty('visibility');
     requestAnimationFrame(applyPosition);
     setTimeout(ensureVisible, 250);
     setTimeout(ensureVisible, 1000);
@@ -506,11 +514,6 @@
       document.addEventListener('DOMContentLoaded', init, { once: true });
       return;
     }
-    buildRoot();
-    readState().then(s => {
-      state = s;
-      render();
-    });
 
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area === 'local' && changes[STORAGE_KEY]) {
@@ -521,6 +524,13 @@
 
     chrome.runtime.onMessage.addListener((msg, sender, respond) => {
       if (msg && msg.type === 'sd:probe') respond({ ok: true });
+    });
+
+    // 先读取已保存的位置和状态，再挂载浮窗，避免默认中央位置先闪现
+    readState().then(s => {
+      state = s;
+      buildRoot();
+      render();
     });
 
     let resizeTimer = null;
