@@ -395,6 +395,13 @@
     if (hoveredTarget) hoveredTarget.classList.add('sd-pick-hover');
   }
 
+  function onPickContextMenu(e) {
+    if (!pickMode) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setPickMode(false);
+  }
+
   function onPickKey(e) {
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -424,7 +431,7 @@
     if (formatBtn) {
       formatBtn.classList.toggle('sd-btn-active', on);
       formatBtn.title = on
-        ? '拾取模式已开启：点击输入框格式化（再点此按钮或按 Esc 取消）'
+        ? '拾取模式已开启：点击输入框格式化（右击任意处、再点此按钮或按 Esc 取消）'
         : '格式化输入框：去空行、去首尾空格、合并连续空格';
     }
     if (hoveredTarget) {
@@ -433,10 +440,11 @@
     }
     if (on) {
       ensurePickerStyle();
-      if (!state.collapsed) showHint('点击要格式化的输入框 · Esc 取消');
+      if (!state.collapsed) showHint('点击要格式化的输入框 · 右击或 Esc 取消');
       document.addEventListener('click', onPickClick, true);
       document.addEventListener('mouseover', onPickHover, true);
       document.addEventListener('keydown', onPickKey, true);
+      document.addEventListener('contextmenu', onPickContextMenu, true);
     } else {
       clearTimeout(hintTimer);
       hintTimer = null;
@@ -445,6 +453,7 @@
       document.removeEventListener('click', onPickClick, true);
       document.removeEventListener('mouseover', onPickHover, true);
       document.removeEventListener('keydown', onPickKey, true);
+      document.removeEventListener('contextmenu', onPickContextMenu, true);
     }
   }
 
